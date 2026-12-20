@@ -43,7 +43,7 @@ pipeline{
                 to:"poojaseervi1910@gmail.com"
                 )
         }
-        failur{
+        failure{
             emailext(
                 subject:"FAILED: ${JOB_NAME} #${BUILD_NUMBER}",
                 body:"BUILD FAILED!\nCheck: ${BUILD_URL}",
