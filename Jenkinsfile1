@@ -11,7 +11,7 @@ stages{
 stage('Checkout'){
 steps{
 slackSend(
-channel:'',
+channel:'C0CU60JEAPM',
 color:'#439FE0',
 message:"*STARTED:* JOB `${env.JOB_NAME}` [#${env.BUILD_NUMBER}] has started:\n<#${env.BUILD_URL}|view build>"
 )
@@ -54,21 +54,21 @@ stage('Build') {
     post {
         success {
             slackSend(
-                channel: 'C0CP1FS9P5L',
+                channel: 'C0CU60JEAPM',
                 color: 'good',
                 message: "✅ *SUCCESS:* Job `${env.JOB_NAME}` [#${env.BUILD_NUMBER}] built and ran successfully.\n<${env.BUILD_URL}|View Build>"
             )
         }
         failure {
             slackSend(
-                channel: 'C0CP1FS9P5L',
+                channel: 'C0CU60JEAPM',
                 color: 'danger',
                 message: "❌ *FAILURE:* Job `${env.JOB_NAME}` [#${env.BUILD_NUMBER}] failed.\n<${env.BUILD_URL}console|View Console Logs>"
             )
         }
         unstable {
             slackSend(
-                channel: 'C0CP1FS9P5L',
+                channel: 'C0CU60JEAPM',
                 color: 'warning',
                 message: "⚠️ *UNSTABLE:* Job `${env.JOB_NAME}` [#${env.BUILD_NUMBER}] finished with test warnings or failures.\n<${env.BUILD_URL}|View Build>"
             )
