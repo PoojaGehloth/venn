@@ -40,14 +40,14 @@ pipeline{
             emailext(
                 subject:"SUCCESS: ${JOB_NAME} #${BUILD_NUMBER}",
                 body:"BUILD SUCCEEDED!\nCheck: ${BUILD_URL}",
-                to:poojaseervi1910@gmail.com
+                to:"poojaseervi1910@gmail.com"
                 )
         }
         failur{
             emailext(
                 subject:"FAILED: ${JOB_NAME} #${BUILD_NUMBER}",
                 body:"BUILD FAILED!\nCheck: ${BUILD_URL}",
-                to:poojaseervi1910@gmail.com
+                to:"poojaseervi1910@gmail.com"
                 )
         }
     }
