@@ -23,3 +23,55 @@ credentialsId:'Github-token'
 echo 'source code has downloaded successfully'
 }
 }
+stage('Build') {
+            steps {
+                bat 'mvn clean compile'
+            }
+        }
+
+        // Stage 3: Execute test cases
+        stage('Test') {
+            steps {
+                bat 'mvn test'
+            }
+        }
+
+        // Stage 4: Package the application
+        stage('Package') {
+            steps {
+                bat 'mvn package'
+            }
+        }
+
+        // Stage 5: Run the application
+        stage('Run Application') {
+            steps {
+                bat 'mvn exec:java -Dexec.mainClass="com.example.app.App"'
+            }
+        }
+    }
+
+    post {
+        success {
+            slackSend(
+                channel: 'C0CP1FS9P5L',
+                color: 'good',
+                message: "✅ *SUCCESS:* Job `${env.JOB_NAME}` [#${env.BUILD_NUMBER}] built and ran successfully.\n<${env.BUILD_URL}|View Build>"
+            )
+        }
+        failure {
+            slackSend(
+                channel: 'C0CP1FS9P5L',
+                color: 'danger',
+                message: "❌ *FAILURE:* Job `${env.JOB_NAME}` [#${env.BUILD_NUMBER}] failed.\n<${env.BUILD_URL}console|View Console Logs>"
+            )
+        }
+        unstable {
+            slackSend(
+                channel: 'C0CP1FS9P5L',
+                color: 'warning',
+                message: "⚠️ *UNSTABLE:* Job `${env.JOB_NAME}` [#${env.BUILD_NUMBER}] finished with test warnings or failures.\n<${env.BUILD_URL}|View Build>"
+            )
+        }
+    }
+}
