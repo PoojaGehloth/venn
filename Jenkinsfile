@@ -1,63 +1,56 @@
-pipeline {
+pipeline{
     agent any
 
-    tools {
-        maven 'Maven23'
+    tools{
+        maven 'Maven'
         jdk 'JDK25'
     }
-
-    stages {
-
-        stage('Checkout') {
-            steps {
-                git branch: 'main',
-                    url: 'https://github.com/Naveen04jan/ven.git',
-                    credentialsId: 'github-token'
+    stages{
+        stage('Checkout'){
+            steps{
+                git branch:'main',
+                    url:'https://github.com/PoojaGehloth/venn.git',
+                    credentialsId:'github-token'
             }
         }
-
-        stage('Build') {
-            steps {
-                sh 'mvn clean compile'
+        stage('Build')
+        {
+            steps{
+                bat 'mvn clean compile'
             }
         }
-
-        stage('Test') {
-            steps {
-                sh 'mvn test'
+        stage('Test'){
+            steps{
+                bat 'mvn test'
             }
         }
-
-        stage('Package') {
-            steps {
-                sh 'mvn package'
+        stage('Package'){
+            steps{
+                bat 'mvn package'
             }
         }
-
-        stage('Run Application') {
-            steps {
-                sh 'mvn exec:java -Dexec.mainClass="com.example.app.App"'
+        stage('Run Application'){
+            steps{
+                bat 'mvn exec:java -Dexec.mainClass="com.example.app.App"'
             }
         }
     }
-
-    
-    post {
-
-        success {
-            emailext (
-                subject: "SUCCESS: ${JOB_NAME} #${BUILD_NUMBER}",
-                body: "Build succeeded!\nCheck: ${BUILD_URL}",
-                to: "naveenmys64@gmail.com"
-            )
+    post{
+        success{
+            emailext(
+                subject:"SUCCESS: ${JOB_NAME} #${BUILD_NUMBER}",
+                body:"BUILD SUCCEEDED!\nCheck: ${BUILD_URL}",
+                to:poojaseervi1910@gmail.com
+                )
         }
-
-        failure {
-            emailext (
-                subject: "FAILED: ${JOB_NAME} #${BUILD_NUMBER}",
-                body: "Build failed!\nCheck: ${BUILD_URL}",
-                to: "naveenmys64@gmail.com"
-            )
+        failur{
+            emailext(
+                subject:"FAILED: ${JOB_NAME} #${BUILD_NUMBER}",
+                body:"BUILD FAILED!\nCheck: ${BUILD_URL}",
+                to:poojaseervi1910@gmail.com
+                )
         }
     }
 }
+
+        
